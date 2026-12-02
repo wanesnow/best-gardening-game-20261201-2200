@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123c42">
+  <title>Lanternroot · A Garden Above the Clouds</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark">✦</span><div><h1>LANTERNROOT</h1><p>A GARDEN ABOVE THE CLOUDS</p></div></div>
+      <div class="resource"><span class="resource-label">SUNLIGHT / ENERGY</span><strong id="energy">12 / 12</strong><div class="meter"><i id="energy-meter"></i></div></div>
+      <div class="resource water"><span class="resource-label">WATERING CAN</span><strong id="water">10 / 10</strong><div class="meter"><i id="water-meter"></i></div></div>
+      <div class="coin-box"><span>GARDEN COINS</span><strong id="coins">24</strong></div>
+      <button id="sound" class="icon-button" title="Toggle original synthesized sounds">♪ SOUND OFF</button>
+      <button id="help" class="icon-button">? FIELD GUIDE</button>
+    </header>
+    <main>
+      <section class="garden-panel">
+        <div class="scene-heading"><div><span class="eyebrow">YOUR LITTLE SKY ALLOTMENT</span><h2 id="day-title">Day 1 · First light</h2></div><div id="weather" class="weather-pill">☀ CLEAR · rain in 3 days</div></div>
+        <div class="canvas-wrap"><canvas id="garden" width="884" height="598" aria-label="Sixteen garden beds. Click a bed to use your selected tool." tabindex="0"></canvas><div id="toast" role="status">A little care goes a long way. Water a bed, then welcome tomorrow.</div><div class="scene-legend"><span><i class="dot ready"></i> READY TO HARVEST</span><span><i class="dot thirsty"></i> THIRSTY</span><span>✦ DIFFERENT NEIGHBORS → BETTER HARVESTS</span></div></div>
+        <div class="toolbar" aria-label="Gardening tools"><button data-tool="plant"><span>✿</span>PLANT <kbd>P</kbd></button><button data-tool="water" class="active"><span>◒</span>WATER <kbd>W</kbd></button><button data-tool="harvest"><span>♧</span>HARVEST <kbd>H</kbd></button><button data-tool="compost"><span>◆</span>COMPOST <kbd>C</kbd></button><button id="refill"><span>≈</span>REFILL <kbd>R</kbd></button><button id="next-day" class="next-day">END DAY <span>→</span><kbd>SPACE</kbd></button></div>
+        <div id="bed-detail" class="bed-detail"></div>
+      </section>
+      <aside>
+        <section class="calendar-card"><div class="card-heading"><h2>THE LANTERN SEASON</h2><span id="day-count">01 / 12</span></div><div id="calendar" class="calendar"></div><div class="calendar-key"><span>☀ Clear</span><span>☂ Rain</span><span>✦ Festival</span></div></section>
+        <section class="pantry-card"><div class="card-heading"><h2>SEED SATCHEL</h2><span>1–4 TO SELECT</span></div><div id="seeds"></div><div class="pantry-heading"><span>HARVEST BASKET</span><span id="compost-count">◆ 3 COMPOST</span></div><div id="harvests" class="harvests"></div></section>
+        <section class="orders-card"><div class="card-heading"><h2>NEIGHBORHOOD ORDERS</h2><span>DELIVER TO SCORE</span></div><div id="orders"></div></section>
+        <section class="score-card"><div><span>SEASON REPUTATION</span><strong id="score">0 <small>pts</small></strong></div><p id="score-caption">Grow something worth sharing.</p></section>
+      </aside>
+    </main>
+    <footer><span>CLICK A BED TO GARDEN · ARROWS TO SELECT · ENTER TO USE TOOL</span><span>A SMALL ORIGINAL WORLD, GROWN WITH CARE.</span><button id="restart">NEW SEASON</button></footer>
+  </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Field guide"><div class="modal-card" id="modal-content"></div></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

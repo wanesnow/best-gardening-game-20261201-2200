@@ -9,6 +9,7 @@ export function tendSelectedBed(state, index = state.selected) {
   if (state.tool === 'plant') return plantCrop(state, bed);
   if (state.tool === 'water') return waterCrop(state, bed);
   if (state.tool === 'harvest') return harvestCrop(state, bed);
+  if (state.tool === 'mulch') return mulchGardenBed(state, bed);
   return compostBed(state, bed);
 }
 
@@ -77,6 +78,16 @@ export function refillWateringCan(state) {
   return { message: 'Refilled from the dew barrel. 10 fresh measures of water.', sound: 'water' };
 }
 
+export function mulchGardenBed(state, bed) {
+  if (bed.mulched) return { message: 'This bed already wears its warm straw blanket. It lasts the whole season.', sound: 'error' };
+  if (state.coins < 8 || state.compost < 1) return { message: 'Mulch needs 8 garden coins and one compost. Harvest crops to replenish both.', sound: 'error' };
+  state.coins -= 8;
+  state.compost--;
+  state.energy--;
+  bed.mulched = true;
+  return { message: 'Straw blanket laid! This bed uses water only every other growing night, all season.', sound: 'plant', effect: 'compost', index: bed.index };
+}
+
 export function buySeedPacket(state, key) {
   if (state.ended) return { message: 'The season is over.', sound: 'error' };
   const crop = CROPS[key];
@@ -116,7 +127,8 @@ export function endGardenDay(state) {
     if (bed.moisture > 0 && bed.fertility > 0) {
       const rainBonus = bed.crop === 'moon' && tomorrow === 'rain';
       bed.age = Math.min(crop.days, bed.age + 1 + Number(rainBonus));
-      bed.moisture = Math.max(0, bed.moisture - 1);
+      const usesWater = !bed.mulched || state.day % 2 === 1;
+      bed.moisture = Math.max(0, bed.moisture - Number(usesWater));
       growing++;
     } else resting++;
   }

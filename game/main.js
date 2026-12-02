@@ -89,7 +89,7 @@ document.addEventListener('keydown', event => {
   }
   const key = event.key.toLowerCase();
   if (['arrowup','arrowdown','arrowleft','arrowright',' ','enter'].includes(key)) event.preventDefault();
-  const tools = { p: 'plant', w: 'water', h: 'harvest', c: 'compost' };
+  const tools = { p: 'plant', w: 'water', h: 'harvest', c: 'compost', m: 'mulch' };
   if (tools[key]) selectTool(tools[key]);
   if (['1','2','3','4'].includes(key)) {
     state.seed = CROP_KEYS[Number(key) - 1];

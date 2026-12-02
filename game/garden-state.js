@@ -3,7 +3,7 @@ import { BED_COUNT, CROP_KEYS, ORDER_DEFINITIONS, WEATHER } from './crop-catalog
 export const SAVE_KEY = 'lanternroot-season-v1';
 
 export function createGardenSeason() {
-  const beds = Array.from({ length: BED_COUNT }, (_, index) => ({ index, crop: null, age: 0, moisture: 2, fertility: 2, harvestCount: 0 }));
+  const beds = Array.from({ length: BED_COUNT }, (_, index) => ({ index, crop: null, age: 0, moisture: 2, fertility: 2, harvestCount: 0, mulched: false }));
   const starters = [
     [0, 'coral', 0], [1, 'coral', 1], [2, 'coral', 2],
     [4, 'ribbon', 1], [5, 'ribbon', 3], [8, 'moon', 2], [9, 'moon', 4], [10, 'sun', 2],

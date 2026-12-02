@@ -109,13 +109,15 @@ export class GardenRenderer {
   drawSkyAndTerrace(state, time) {
     const context = this.context;
     const rainy = currentWeather(state) === 'rain';
+    const night = state.ended;
     const sky = context.createLinearGradient(0, 0, 0, 598);
-    sky.addColorStop(0, rainy ? '#9bbbc1' : '#e4d3ad');
-    sky.addColorStop(.42, rainy ? '#629694' : '#87b29a');
+    sky.addColorStop(0, night ? '#193e55' : rainy ? '#9bbbc1' : '#e4d3ad');
+    sky.addColorStop(.42, night ? '#45696a' : rainy ? '#629694' : '#87b29a');
     sky.addColorStop(1, '#225552');
     context.fillStyle = sky;
     context.fillRect(0, 0, 884, 598);
-    this.ellipse(687, 74, 36, 36, rainy ? '#bdd0c5' : '#fff0bf');
+    this.ellipse(687, 74, 36, 36, night ? '#efedc7' : rainy ? '#bdd0c5' : '#fff0bf');
+    if (night) for (let star = 0; star < 32; star++) this.text('✦', (star * 173 + 37) % 884, 12 + (star * 47) % 165, 5 + star % 3, '#e6e4c6');
     this.polygon([[0,220],[90,148],[178,193],[293,130],[373,182],[512,112],[673,189],[786,146],[884,211],[884,340],[0,340]], '#60958b');
     this.polygon([[0,295],[112,203],[220,278],[389,179],[529,261],[695,191],[884,284],[884,422],[0,422]], '#417c77');
     for (let index = 0; index < 5; index++) {
@@ -217,6 +219,11 @@ export class GardenRenderer {
     this.polygon([[horizontal,vertical+33],[horizontal+66,vertical],[horizontal+66,vertical+12],[horizontal,vertical+45]],'#8b654c',INK);
     this.polygon([[horizontal,vertical-33],[horizontal+66,vertical],[horizontal,vertical+33],[horizontal-66,vertical]],selected?'#efd592':'#d8b87c',INK,2);
     this.polygon([[horizontal,vertical-25],[horizontal+53,vertical],[horizontal,vertical+25],[horizontal-53,vertical]],bed.moisture>0?'#625446':'#947059');
+    if (bed.mulched) for (let straw = 0; straw < 10; straw++) {
+      const strawX = horizontal - 36 + straw * 8;
+      const strawY = vertical + (straw % 3 - 1) * 8;
+      this.line([[strawX - 3, strawY - 2],[strawX + 3, strawY + 2]], '#cdb57a', 1.4);
+    }
     for (let crumb=0;crumb<7;crumb++) {
       this.ellipse(horizontal-28+crumb*9,vertical+(crumb%2?8:-6),2,1,bed.moisture>0?'#897360':'#b18a6d');
     }
@@ -244,6 +251,7 @@ export class GardenRenderer {
     }
     for (let drop=0;drop<3;drop++) this.ellipse(horizontal+22+drop*7,vertical+24,2.2,3,drop<bed.moisture?'#89d2da':'#715642');
     for (let point=0;point<3;point++) this.ellipse(horizontal-33+point*6,vertical+20,1.8,1.8,point<bed.fertility?'#d9d3a1':'#765e48');
+    if (bed.mulched) this.text('✧',horizontal-5,vertical+39,9,'#f3d694');
   }
 
   drawCropSprite(horizontal,vertical,bed,crop,time,scale) {
